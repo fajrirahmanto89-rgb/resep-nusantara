@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Setiap pengguna hanya boleh membaca dan mengubah datanya sendiri.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function pemilik(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /pengguna/{uid} {
+      allow read, delete: if pemilik(uid);
+      allow create, update: if pemilik(uid)
+        && request.resource.data.nama is string
+        && request.resource.data.nama.size() >= 3
+        && request.resource.data.nama.size() <= 60;
+
+      match /resep/{resepId} {
+        allow read, delete: if pemilik(uid);
+        allow create, update: if pemilik(uid)
+          && request.resource.data.judul is string
+          && request.resource.data.judul.size() > 0
+          && request.resource.data.bahan is list
+          && request.resource.data.langkah is list;
+      }
+
+      match /simpanan/{resepId} {
+        allow read, write: if pemilik(uid);
+      }
+    }
+  }
+}

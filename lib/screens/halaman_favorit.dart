@@ -5,6 +5,7 @@ import '../providers/resep_provider.dart';
 import '../widgets/daftar_resep_sliver.dart';
 import '../widgets/tampilan_status.dart';
 
+/// Isi tab Tersimpan.
 class HalamanFavorit extends StatelessWidget {
   const HalamanFavorit({super.key});
 
@@ -13,16 +14,19 @@ class HalamanFavorit extends StatelessWidget {
     final daftar = context.watch<ResepProvider>().favorit;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorit')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: const Text('Resep favorit'),
+      ),
       body: daftar.isEmpty
           ? const TampilanStatus(
               ikon: Icons.favorite_outline,
               judul: 'Belum ada resep favorit',
-              pesan: 'Buka sebuah resep lalu tekan ikon hati di kanan atas.',
+              pesan: 'Tekan ikon hati pada sebuah resep untuk menyimpannya.',
             )
           : CustomScrollView(
               slivers: [
-                const SliverToBoxAdapter(child: SizedBox(height: 8)),
+                const SliverToBoxAdapter(child: SizedBox(height: 16)),
                 DaftarResepSliver(daftar: daftar),
               ],
             ),

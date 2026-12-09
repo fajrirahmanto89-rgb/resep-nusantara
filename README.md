@@ -31,8 +31,11 @@ Pengujian otomatis: `flutter test`
 ## Fitur
 
 - Registrasi, login, logout, dan atur ulang kata sandi
-- 36 resep bawaan dalam 6 kategori, dengan pencarian nama, daerah, dan bahan
-- Detail resep dengan bahan yang bisa dicentang dan langkah bernomor
+- 36 resep bawaan dalam 6 kategori dan 6 wilayah, dengan pencarian nama, daerah, dan bahan
+- Detail resep dengan pengatur porsi yang menyesuaikan takaran bahan
+- Cari Bahan: pilih bahan yang ada di dapur, lalu lihat resep yang paling cocok
+- Mode Masak: satu langkah per layar dengan timer, dan layar tetap menyala
+- Daftar belanja dari bahan resep yang belum dicentang
 - Favorit dan catatan pribadi untuk setiap resep
 - Tambah, lihat, ubah, dan hapus resep sendiri
 - Jelajah resep Wikibuku dan simpan ke koleksi sendiri
@@ -46,17 +49,17 @@ Pengujian otomatis: `flutter test`
 | Job 1: Pengenalan Flutter | Struktur folder `lib/` dan README | `lib/main.dart`, `lib/app.dart` | Semua |
 | Job 2: Dasar Dart | Null safety, List, Map, fungsi bantu terpisah | `lib/utils/format.dart`, `lib/utils/validator.dart`, `lib/models/kategori.dart` | Beranda, formulir |
 | Job 3: OOP dan asynchronous | Class dengan constructor, `fromJson`, `toMap`; `async`/`await` dan `try-catch` | `lib/models/resep.dart`, `lib/models/simpanan.dart`, `lib/services/` | Semua yang memuat data |
-| Job 4: Widget Flutter | `MaterialApp`, `Scaffold`, `AppBar`, `Text`, `Image`, tombol; Stateless dan Stateful | `lib/app.dart`, `lib/screens/halaman_login.dart`, `lib/widgets/gambar_resep.dart` | Login, beranda |
-| Job 5: Layout dasar | `Row`, `Column`, `Container`, `Padding`, `Stack`, `Expanded` | `lib/screens/halaman_beranda.dart`, `lib/widgets/kartu_resep.dart` | Beranda |
-| Job 6: Layout responsif dan reusable widget | Grid dan daftar, `MediaQuery`, `SafeArea`, widget yang dipakai ulang | `lib/widgets/daftar_resep_sliver.dart`, `lib/widgets/kartu_resep.dart`, `lib/widgets/tampilan_status.dart` | Beranda, kategori, favorit, Resep saya, Jelajah |
+| Job 4: Widget Flutter | `MaterialApp`, `Scaffold`, `AppBar`, `Text`, `Image`, tombol; Stateless dan Stateful | `lib/app.dart`, `lib/screens/halaman_login.dart`, `lib/screens/halaman_mode_masak.dart`, `lib/widgets/gambar_resep.dart` | Login, beranda, Mode Masak |
+| Job 5: Layout dasar | `Row`, `Column`, `Container`, `Padding`, `Stack`, `Expanded` | `lib/screens/halaman_beranda.dart`, `lib/screens/halaman_cari_bahan.dart`, `lib/widgets/kerangka_detail.dart` | Beranda, Cari Bahan, detail |
+| Job 6: Layout responsif dan reusable widget | Grid dan daftar, `MediaQuery`, `SafeArea`, widget yang dipakai ulang | `lib/widgets/daftar_resep_sliver.dart`, `lib/widgets/kartu_resep.dart`, `lib/widgets/tombol_bulat.dart`, `lib/widgets/tampilan_status.dart` | Beranda, kategori, wilayah, Tersimpan, Resep saya, Jelajah |
 | Job 7: Formulir dan validasi | `Form`, `GlobalKey`, `TextFormField`, validator, dropdown, radio, checkbox, switch, date picker, `AlertDialog`, `SnackBar` | `lib/screens/halaman_form_resep.dart`, `lib/screens/halaman_registrasi.dart`, `lib/screens/halaman_ubah_profil.dart`, `lib/screens/halaman_pengaturan.dart`, `lib/utils/validator.dart` | Tulis resep, registrasi, ubah profil, pengaturan |
-| Job 8: Navigasi multi-halaman | 15 halaman, named route, kirim dan kembalikan data, `Drawer` | `lib/routes/rute.dart`, `lib/widgets/laci_navigasi.dart`, `lib/screens/halaman_catatan.dart` | Drawer, detail, catatan |
-| Job 9: State management | `ChangeNotifier` dan `Provider` | `lib/providers/`, `lib/app.dart` | Favorit, profil, pengaturan |
-| Job 10: Penyimpanan lokal | `SharedPreferences` untuk pengaturan, SQLite untuk resep, favorit, dan catatan | `lib/services/pengaturan_service.dart`, `lib/services/database_helper.dart`, `lib/services/resep_repository.dart` | Pengaturan, Resep saya |
+| Job 8: Navigasi multi-halaman | 18 halaman, named route, kirim dan kembalikan data, `Drawer` dan `NavigationBar` empat tab | `lib/routes/rute.dart`, `lib/screens/halaman_utama.dart`, `lib/widgets/bilah_navigasi.dart`, `lib/widgets/laci_navigasi.dart`, `lib/screens/halaman_catatan.dart` | Semua tab, menu, detail, catatan |
+| Job 9: State management | `ChangeNotifier` dan `Provider` | `lib/providers/`, `lib/app.dart` | Favorit, daftar belanja, tab aktif, profil, pengaturan |
+| Job 10: Penyimpanan lokal | `SharedPreferences` untuk pengaturan, SQLite untuk resep, favorit, catatan, dan daftar belanja | `lib/services/pengaturan_service.dart`, `lib/services/database_helper.dart`, `lib/services/resep_repository.dart`, `lib/services/belanja_service.dart` | Pengaturan, Resep saya, Belanja |
 | Job 11: REST API dan JSON | Package `http`, `fromJson`, `FutureBuilder`, status memuat, kosong, dan gagal, timeout, HTTPS | `lib/services/wikibuku_service.dart`, `lib/utils/pengurai_wikitext.dart`, `lib/config/api_config.dart` | Jelajah Wikibuku |
 | Job 12: Autentikasi dan Firebase | Firebase Authentication, profil dan data pengguna di Firestore | `lib/services/auth_service.dart`, `lib/services/resep_cloud_service.dart`, `lib/providers/sesi_provider.dart` | Login, registrasi, profil |
 
-Grid dan daftar memakai `SliverGrid` dan `SliverList`, yaitu bentuk `GridView` dan `ListView` di dalam `CustomScrollView`. `ListView` biasa dipakai di drawer, profil, dan pengaturan.
+Grid dan daftar memakai `SliverGrid` dan `SliverList`, yaitu bentuk `GridView` dan `ListView` di dalam `CustomScrollView`. `ListView` biasa dipakai di drawer, Belanja, Mode Masak, profil, dan pengaturan.
 
 ## Penyimpanan data
 
@@ -69,6 +72,8 @@ pengguna/{uid}/simpanan/{id} favorit dan catatan
 1. Setiap perubahan ditulis ke SQLite dengan `tersinkron = 0`, lalu layar diperbarui.
 2. Perubahan dikirim ke Firestore di latar belakang dan ditandai `tersinkron = 1`.
 3. Bila internet putus, perubahan menunggu di SQLite. Pengiriman diulang saat aplikasi dibuka, layar ditarik ke bawah, ada perubahan lain, atau tombol "Coba lagi" ditekan.
+
+Daftar belanja hanya disimpan di SQLite karena dipakai di ponsel saat berbelanja. Basis data versi 1 dari rilis sebelumnya otomatis ditambahi tabel `belanja` tanpa mengubah data resep.
 
 `firestore.rules` hanya mengizinkan pengguna membaca dan mengubah datanya sendiri.
 
@@ -95,7 +100,7 @@ GET https://id.wikibooks.org/w/api.php?action=query&generator=categorymembers
 | [Dokumentasi FlutterFire](https://firebase.google.com/docs/flutter/setup) | Rujukan Authentication dan Firestore | |
 | [Claude Code](https://claude.com/claude-code) | Alat bantu AI dalam penulisan kode, resep bawaan, pengujian, dan dokumen | |
 
-Paket pub.dev: [provider](https://pub.dev/packages/provider), [shared_preferences](https://pub.dev/packages/shared_preferences), [sqflite](https://pub.dev/packages/sqflite), [path](https://pub.dev/packages/path), [http](https://pub.dev/packages/http), [firebase_core](https://pub.dev/packages/firebase_core), [firebase_auth](https://pub.dev/packages/firebase_auth), [cloud_firestore](https://pub.dev/packages/cloud_firestore), [sqflite_common_ffi](https://pub.dev/packages/sqflite_common_ffi), dan [flutter_launcher_icons](https://pub.dev/packages/flutter_launcher_icons).
+Paket pub.dev: [provider](https://pub.dev/packages/provider), [shared_preferences](https://pub.dev/packages/shared_preferences), [sqflite](https://pub.dev/packages/sqflite), [path](https://pub.dev/packages/path), [http](https://pub.dev/packages/http), [firebase_core](https://pub.dev/packages/firebase_core), [firebase_auth](https://pub.dev/packages/firebase_auth), [cloud_firestore](https://pub.dev/packages/cloud_firestore), [sqflite_common_ffi](https://pub.dev/packages/sqflite_common_ffi), [wakelock_plus](https://pub.dev/packages/wakelock_plus) untuk menjaga layar menyala di Mode Masak, dan [flutter_launcher_icons](https://pub.dev/packages/flutter_launcher_icons).
 
 ### Rujukan resep bawaan
 

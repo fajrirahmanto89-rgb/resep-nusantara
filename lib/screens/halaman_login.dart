@@ -94,7 +94,7 @@ class _HalamanLoginState extends State<HalamanLogin> {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           stops: [0.35, 1],
-                          colors: [Color(0x0017503A), Color(0xFF17503A)],
+                          colors: [Color(0x006E2806), Color(0xFF6E2806)],
                         ),
                       ),
                     ),

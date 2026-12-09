@@ -44,6 +44,7 @@ dependencies:
   firebase_core: ^5.2.0
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
+  wakelock_plus: ^1.8.2
 
 dev_dependencies:
   flutter_test:
@@ -77,5 +78,5 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: assets/ikon/ikon.png
-  adaptive_icon_background: "#17503A"
+  adaptive_icon_background: "#C44812"
   adaptive_icon_foreground: assets/ikon/ikon_depan.png

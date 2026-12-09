@@ -79,7 +79,7 @@ class _HalamanJelajahState extends State<HalamanJelajah> {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(jarakTepi, 8, jarakTepi, 16),
+          padding: const EdgeInsets.fromLTRB(jarakTepi, 16, jarakTepi, 16),
           sliver: SliverList.list(
             children: [
               KolomCari(

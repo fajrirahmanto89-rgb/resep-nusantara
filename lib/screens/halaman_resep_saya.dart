@@ -40,7 +40,7 @@ class HalamanResepSaya extends StatelessWidget {
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  const SliverToBoxAdapter(child: SizedBox(height: 8)),
+                  const SliverToBoxAdapter(child: SizedBox(height: 16)),
                   const SliverToBoxAdapter(child: PitaSinkron()),
                   DaftarResepSliver(daftar: daftar),
                 ],

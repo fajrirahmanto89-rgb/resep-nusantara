@@ -44,3 +44,24 @@ class InfoKartu extends StatelessWidget {
       ? InfoSingkat(ikon: Icons.schedule, teks: formatDurasi(resep.waktuMenit))
       : InfoSingkat(ikon: Icons.sell_outlined, teks: resep.kategori);
 }
+
+/// Waktu memasak dan tingkat kesulitan dalam satu baris.
+class InfoWaktu extends StatelessWidget {
+  const InfoWaktu({super.key, required this.resep});
+
+  final Resep resep;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Flexible(child: InfoKartu(resep: resep)),
+      const SizedBox(width: 16),
+      Flexible(
+        child: InfoSingkat(
+          ikon: Icons.signal_cellular_alt,
+          teks: resep.kesulitan,
+        ),
+      ),
+    ],
+  );
+}

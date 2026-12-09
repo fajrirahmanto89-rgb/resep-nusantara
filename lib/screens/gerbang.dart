@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/sesi_provider.dart';
-import 'halaman_beranda.dart';
 import 'halaman_login.dart';
+import 'halaman_utama.dart';
 
 /// Halaman pertama: menampilkan login atau beranda sesuai status sesi.
 class Gerbang extends StatelessWidget {
@@ -17,7 +17,7 @@ class Gerbang extends StatelessWidget {
         body: Center(child: CircularProgressIndicator()),
       ),
       StatusSesi.keluar => const HalamanLogin(),
-      StatusSesi.masuk => const HalamanBeranda(),
+      StatusSesi.masuk => const HalamanUtama(),
     };
   }
 }

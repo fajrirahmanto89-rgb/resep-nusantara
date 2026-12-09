@@ -134,11 +134,14 @@ class TandaFavorit extends StatelessWidget {
     final skema = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(color: skema.tertiary, shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: skema.surfaceContainerLow,
+        shape: BoxShape.circle,
+      ),
       child: Icon(
         Icons.favorite,
         size: 14,
-        color: skema.onTertiary,
+        color: skema.primary,
         semanticLabel: 'Favorit',
       ),
     );

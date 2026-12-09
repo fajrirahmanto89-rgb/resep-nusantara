@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/profil_pengguna.dart';
 import '../providers/sesi_provider.dart';
 import '../routes/rute.dart';
+import '../theme/tema.dart';
 
 /// Drawer di beranda untuk berpindah ke halaman utama lainnya.
 class LaciNavigasi extends StatelessWidget {
@@ -11,7 +12,6 @@ class LaciNavigasi extends StatelessWidget {
 
   static const _menu = [
     (Icons.menu_book_outlined, 'Resep saya', Rute.resepSaya),
-    (Icons.favorite_outline, 'Favorit', Rute.favorit),
     (Icons.travel_explore, 'Jelajah Wikibuku', Rute.jelajah),
     (Icons.person_outline, 'Profil', Rute.profil),
     (Icons.tune, 'Pengaturan', Rute.pengaturan),
@@ -30,7 +30,7 @@ class LaciNavigasi extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           UserAccountsDrawerHeader(
-            decoration: const BoxDecoration(color: Color(0xFF17503A)),
+            decoration: const BoxDecoration(color: warnaBata),
             accountName: Text(
               profil?.nama ?? '',
               style: const TextStyle(
@@ -86,14 +86,14 @@ class AvatarInisial extends StatelessWidget {
     final skema = Theme.of(context).colorScheme;
     return CircleAvatar(
       radius: radius,
-      backgroundColor: skema.tertiary,
+      backgroundColor: skema.secondaryContainer,
       child: Text(
         nama.isEmpty ? '?' : nama.characters.first.toUpperCase(),
         textScaler: TextScaler.noScaling,
         style: TextStyle(
           fontSize: radius * 0.85,
           fontWeight: FontWeight.w700,
-          color: skema.onTertiary,
+          color: skema.onSecondaryContainer,
         ),
       ),
     );

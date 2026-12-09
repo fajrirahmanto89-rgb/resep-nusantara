@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'firebase_options.dart';
 import 'services/auth_service.dart';
+import 'services/belanja_service.dart';
 import 'services/database_helper.dart';
 import 'services/pengaturan_service.dart';
 import 'services/resep_cloud_service.dart';
@@ -23,13 +24,13 @@ Future<void> main() async {
     ..settings = const Settings(persistenceEnabled: false);
   final prefs = await SharedPreferences.getInstance();
 
+  final dbHelper = DatabaseHelper();
+
   runApp(
     AplikasiResep(
       authService: AuthService(FirebaseAuth.instance, firestore),
-      resepRepository: ResepRepository(
-        DatabaseHelper(),
-        ResepCloudService(firestore),
-      ),
+      resepRepository: ResepRepository(dbHelper, ResepCloudService(firestore)),
+      belanjaService: BelanjaService(dbHelper),
       pengaturanService: PengaturanService(prefs),
       wikibukuService: WikibukuService(),
     ),

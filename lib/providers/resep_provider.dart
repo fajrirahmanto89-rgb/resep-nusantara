@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
@@ -48,15 +49,19 @@ class ResepProvider extends ChangeNotifier {
     return null;
   }
 
-  /// Resep yang berganti setiap hari di bagian atas beranda.
-  Resep? pilihanHariIni(DateTime tanggal) {
-    if (_bawaan.isEmpty) return null;
+  /// Enam resep di beranda yang berganti setiap hari.
+  List<Resep> pilihanHariIni(DateTime tanggal) {
     final hari = DateTime.utc(
       tanggal.year,
       tanggal.month,
       tanggal.day,
     ).difference(DateTime.utc(2024)).inDays;
-    return _bawaan[hari % _bawaan.length];
+    // Melompat 7 supaya kategorinya beragam; 7 tidak membagi 36 resep bawaan,
+    // jadi tidak ada resep yang terpilih dua kali.
+    return [
+      for (var i = 0; i < min(6, _bawaan.length); i++)
+        _bawaan[(hari + i * 7) % _bawaan.length],
+    ];
   }
 
   /// Dipanggil setiap kali sesi berubah (lihat ChangeNotifierProxyProvider di

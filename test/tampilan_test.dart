@@ -6,8 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:resep_nusantara/app.dart';
 import 'package:resep_nusantara/models/profil_pengguna.dart';
+import 'package:resep_nusantara/models/resep.dart';
 import 'package:resep_nusantara/routes/rute.dart';
 import 'package:resep_nusantara/screens/halaman_catatan.dart';
+import 'package:resep_nusantara/screens/halaman_mode_masak.dart';
+import 'package:resep_nusantara/services/belanja_service.dart';
 import 'package:resep_nusantara/services/database_helper.dart';
 import 'package:resep_nusantara/services/pengaturan_service.dart';
 import 'package:resep_nusantara/services/resep_repository.dart';
@@ -64,6 +67,7 @@ void main() {
       AplikasiResep(
         authService: AuthTiruan(awal: pengguna),
         resepRepository: ResepRepository(db, cloud),
+        belanjaService: BelanjaService(db),
         pengaturanService: PengaturanService(
           await SharedPreferences.getInstance(),
         ),
@@ -100,7 +104,8 @@ void main() {
     Rute.form: null,
     Rute.catatan: const ArgumenCatatan(judulResep: 'Rawon', catatan: 'x'),
     Rute.resepSaya: null,
-    Rute.favorit: null,
+    Rute.wilayah: 'Bali & Nusa Tenggara',
+    Rute.modeMasak: ArgumenMasak(resep: contohResep('m'), faktor: 1.5),
     Rute.jelajah: null,
     Rute.detailWikibuku: contohResep('w'),
     Rute.profil: null,
@@ -124,11 +129,28 @@ void main() {
       );
       expect(find.text('Resep Nusantara'), findsOneWidget);
 
-      tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+      tester.state<ScaffoldState>(find.byType(Scaffold).first).openEndDrawer();
       await tunggu(tester);
       expect(find.text('Jelajah Wikibuku'), findsOneWidget);
       navigator(tester).pop();
       await tunggu(tester);
+
+      for (final tab in ['Cari Bahan', 'Tersimpan', 'Belanja', 'Jelajah']) {
+        await tester.tap(find.text(tab));
+        await tunggu(tester);
+        expect(tester.takeException(), isNull, reason: tab);
+        if (tab == 'Cari Bahan') {
+          await tester.tap(find.textContaining('Ayam').first);
+          await tunggu(tester);
+          await tester.drag(
+            find.text('Punya Bahan Apa?'),
+            const Offset(0, -500),
+          );
+          await tunggu(tester);
+          expect(find.textContaining('Cocok'), findsWidgets);
+          expect(tester.takeException(), isNull, reason: 'hasil cocok');
+        }
+      }
 
       for (final MapEntry(key: rute, value: argumen) in halaman.entries) {
         navigator(tester).pushNamed(rute, arguments: argumen);
@@ -170,7 +192,7 @@ void main() {
     await tekan(find.text('Masuk'));
     expect(find.text('Pilihan hari ini'), findsOneWidget);
 
-    tester.state<ScaffoldState>(find.byType(Scaffold).first).openDrawer();
+    tester.state<ScaffoldState>(find.byType(Scaffold).first).openEndDrawer();
     await tunggu(tester);
     await tekan(find.text('Keluar'));
     expect(find.text('Buat akun baru'), findsOneWidget);
@@ -239,5 +261,89 @@ void main() {
     await tunggu(tester);
     final tahun = DateTime.now().year - 20;
     expect(find.text('Lahir 17 Januari $tahun'), findsOneWidget);
+  });
+
+  testWidgets('porsi mengubah takaran, lalu bahan masuk daftar belanja', (
+    tester,
+  ) async {
+    await bukaAplikasi(tester, ukuran: const Size(390, 1800));
+    navigator(tester).pushNamed(Rute.detail, arguments: 'bawaan-wedang-jahe');
+    await tunggu(tester);
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byTooltip('Tambah porsi'));
+      await tester.pump();
+    }
+    expect(find.text('8 Porsi'), findsOneWidget);
+    expect(find.text('4 batang serai, memarkan'), findsOneWidget);
+
+    // Bahan yang dicentang sudah ada di dapur, jadi tidak ikut dibeli.
+    await tester.tap(find.text('2 liter air'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Tambah ke daftar belanja'));
+    await tunggu(tester);
+    expect(find.text('4 bahan masuk daftar belanja'), findsOneWidget);
+
+    await tester.tap(find.text('Belanja'));
+    await tunggu(tester);
+    expect(find.text('Daftar belanja'), findsOneWidget);
+    expect(find.text('200 g gula batu'), findsOneWidget);
+    expect(find.text('2 liter air'), findsNothing);
+
+    await tester.tap(find.text('200 g gula batu'));
+    await tunggu(tester);
+    await tester.tap(find.byTooltip('Hapus yang sudah dibeli'));
+    await tunggu(tester);
+    expect(find.text('200 g gula batu'), findsNothing);
+    expect(find.text('4 batang serai, memarkan'), findsOneWidget);
+  });
+
+  testWidgets('mode masak berpindah langkah dan menjalankan timer', (
+    tester,
+  ) async {
+    await bukaAplikasi(tester);
+    navigator(tester).pushNamed(
+      Rute.modeMasak,
+      arguments: ArgumenMasak(
+        resep: Resep(
+          id: 'm',
+          judul: 'Uji',
+          kategori: 'Lauk',
+          bahan: const ['1 butir telur'],
+          langkah: const ['Isi:', 'Kocok telur.', 'Kukus 45 menit.'],
+          diperbarui: DateTime(2026),
+        ),
+      ),
+    );
+    await tunggu(tester);
+    expect(find.text('Langkah 1 dari 2'), findsOneWidget);
+    expect(find.text('05:00'), findsOneWidget);
+
+    await tester.tap(find.text('Lanjut'));
+    await tunggu(tester);
+    expect(find.text('45:00'), findsOneWidget);
+
+    await tester.tap(find.text('Mulai'));
+    await tunggu(tester);
+    expect(find.text('Jeda'), findsOneWidget);
+
+    // Timer yang berjalan tidak diganti saat kembali ke langkah lain.
+    await tester.tap(find.text('Mundur'));
+    await tunggu(tester);
+    expect(find.text('Timer langkah 2'), findsOneWidget);
+
+    await tester.tap(find.text('Lanjut'));
+    await tunggu(tester);
+    await tester.tap(find.text('Selesai'));
+    await tunggu(tester);
+    expect(find.text('Uji selesai. Selamat menikmati!'), findsOneWidget);
+  });
+
+  testWidgets('tombol kembali dari tab lain menuju Jelajah', (tester) async {
+    await bukaAplikasi(tester);
+    await tester.tap(find.text('Belanja'));
+    await tunggu(tester);
+    await tester.binding.handlePopRoute();
+    await tunggu(tester);
+    expect(find.text('Pilihan hari ini'), findsOneWidget);
   });
 }

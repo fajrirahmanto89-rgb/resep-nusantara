@@ -1,37 +1,48 @@
 import 'package:flutter/material.dart';
 
-/// Warna diambil dari dapur Nusantara: hijau pandan dan kuning kunyit.
-const Color warnaPandan = Color(0xFF17503A);
-const Color warnaKunyit = Color(0xFFF4B223);
+/// Oranye terakota untuk aksi utama, hijau daun untuk tanda kecocokan bahan.
+const Color warnaBata = Color(0xFFC44812);
+const Color warnaDaun = Color(0xFF1E6B3A);
 
 const double jarakTepi = 20;
 const double radiusKartu = 14;
 
 ThemeData temaTerang() => _buatTema(
-  ColorScheme.fromSeed(seedColor: warnaPandan).copyWith(
-    primary: warnaPandan,
+  ColorScheme.fromSeed(seedColor: warnaBata).copyWith(
+    primary: warnaBata,
     onPrimary: Colors.white,
-    secondaryContainer: const Color(0xFFDCEBD5),
-    onSecondaryContainer: warnaPandan,
-    tertiary: warnaKunyit,
-    onTertiary: const Color(0xFF2B1E00),
-    surface: const Color(0xFFF7F9F5),
+    secondaryContainer: const Color(0xFFFBE6D8),
+    onSecondaryContainer: const Color(0xFF6E2806),
+    tertiary: warnaDaun,
+    onTertiary: Colors.white,
+    surface: const Color(0xFFFBF9F5),
     surfaceContainerLow: Colors.white,
-    surfaceContainerHighest: const Color(0xFFE6ECE3),
-    outlineVariant: const Color(0xFFD3DCD0),
+    surfaceContainer: const Color(0xFFFDF8F3),
+    surfaceContainerHigh: const Color(0xFFFDF8F3),
+    surfaceContainerHighest: const Color(0xFFF1E8E0),
+    onSurface: const Color(0xFF1F1B18),
+    onSurfaceVariant: const Color(0xFF5F5650),
+    outlineVariant: const Color(0xFFE8DCD2),
   ),
 );
 
 ThemeData temaGelap() => _buatTema(
   ColorScheme.fromSeed(
-    seedColor: warnaPandan,
+    seedColor: warnaBata,
     brightness: Brightness.dark,
   ).copyWith(
-    tertiary: warnaKunyit,
-    onTertiary: const Color(0xFF2B1E00),
-    surface: const Color(0xFF0F1713),
-    surfaceContainerLow: const Color(0xFF18221D),
-    surfaceContainerHighest: const Color(0xFF2A352F),
+    primary: const Color(0xFFFF9466),
+    onPrimary: const Color(0xFF401500),
+    secondaryContainer: const Color(0xFF4A2A1A),
+    onSecondaryContainer: const Color(0xFFFFDCCB),
+    tertiary: warnaDaun,
+    onTertiary: Colors.white,
+    surface: const Color(0xFF17120F),
+    surfaceContainerLow: const Color(0xFF221B17),
+    surfaceContainer: const Color(0xFF261F1A),
+    surfaceContainerHigh: const Color(0xFF2C241F),
+    surfaceContainerHighest: const Color(0xFF382E28),
+    outlineVariant: const Color(0xFF4A3F38),
   ),
 );
 
@@ -61,7 +72,8 @@ ThemeData _buatTema(ColorScheme skema) {
     appBarTheme: AppBarTheme(
       backgroundColor: skema.surface,
       foregroundColor: skema.onSurface,
-      scrolledUnderElevation: 1,
+      scrolledUnderElevation: 0,
+      shape: Border(bottom: BorderSide(color: skema.outlineVariant)),
       centerTitle: false,
       titleTextStyle: dasar.textTheme.titleLarge?.copyWith(
         fontSize: 20,
@@ -108,8 +120,34 @@ ThemeData _buatTema(ColorScheme skema) {
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: skema.tertiary,
-      foregroundColor: skema.onTertiary,
+      backgroundColor: skema.primary,
+      foregroundColor: skema.onPrimary,
+      extendedTextStyle: const TextStyle(
+        fontFamily: 'PlusJakartaSans',
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      height: 68,
+      backgroundColor: skema.surface,
+      indicatorColor: skema.secondaryContainer,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (keadaan) => IconThemeData(
+          color: keadaan.contains(WidgetState.selected)
+              ? skema.primary
+              : skema.onSurfaceVariant,
+        ),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith((keadaan) {
+        final terpilih = keadaan.contains(WidgetState.selected);
+        return TextStyle(
+          fontFamily: 'PlusJakartaSans',
+          fontSize: 12,
+          fontWeight: terpilih ? FontWeight.w700 : FontWeight.w500,
+          color: terpilih ? skema.primary : skema.onSurfaceVariant,
+        );
+      }),
     ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
   );

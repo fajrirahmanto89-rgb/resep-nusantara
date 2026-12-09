@@ -6,6 +6,7 @@ import '../providers/resep_provider.dart';
 import '../routes/rute.dart';
 import '../widgets/kerangka_detail.dart';
 import '../widgets/tampilan_status.dart';
+import '../widgets/tombol_bulat.dart';
 import 'halaman_catatan.dart';
 
 /// Detail resep bawaan atau resep milik pengguna. Yang dikirim lewat rute
@@ -75,19 +76,18 @@ class HalamanDetailResep extends StatelessWidget {
       );
     }
 
-    final favorit = provider.adalahFavorit(resepId);
+    final skema = Theme.of(context).colorScheme;
     return KerangkaDetail(
       resep: resep,
       aksi: [
-        IconButton(
-          tooltip: favorit ? 'Hapus dari favorit' : 'Jadikan favorit',
-          icon: Icon(favorit ? Icons.favorite : Icons.favorite_outline),
-          onPressed: () => provider.balikFavorit(resepId),
-        ),
+        TombolFavorit(resepId: resepId),
         if (resep.bisaDiubah)
           PopupMenuButton<VoidCallback>(
             tooltip: 'Menu resep',
-            iconColor: Colors.white,
+            style: IconButton.styleFrom(
+              backgroundColor: skema.surfaceContainerLow,
+              foregroundColor: skema.onSurface,
+            ),
             onSelected: (aksi) => aksi(),
             itemBuilder: (_) => [
               PopupMenuItem(
@@ -101,7 +101,7 @@ class HalamanDetailResep extends StatelessWidget {
             ],
           ),
       ],
-      bagianTambahan: _KartuCatatan(
+      catatan: _KartuCatatan(
         catatan: provider.catatanUntuk(resepId),
         onTap: () => _ubahCatatan(context, resep),
       ),

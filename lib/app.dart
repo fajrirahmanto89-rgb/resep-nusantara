@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'providers/belanja_provider.dart';
+import 'providers/navigasi_provider.dart';
 import 'providers/pengaturan_provider.dart';
 import 'providers/resep_provider.dart';
 import 'providers/sesi_provider.dart';
 import 'routes/rute.dart';
 import 'services/auth_service.dart';
+import 'services/belanja_service.dart';
 import 'services/pengaturan_service.dart';
 import 'services/resep_bawaan_service.dart';
 import 'services/resep_repository.dart';
@@ -20,12 +23,14 @@ class AplikasiResep extends StatelessWidget {
     super.key,
     required this.authService,
     required this.resepRepository,
+    required this.belanjaService,
     required this.pengaturanService,
     required this.wikibukuService,
   });
 
   final AuthService authService;
   final ResepRepository resepRepository;
+  final BelanjaService belanjaService;
   final PengaturanService pengaturanService;
   final WikibukuService wikibukuService;
 
@@ -43,6 +48,15 @@ class AplikasiResep extends StatelessWidget {
           create: (_) =>
               ResepProvider(resepRepository, const ResepBawaanService()),
           update: (_, sesi, resep) => resep!..gantiPengguna(sesi.uid),
+        ),
+        ChangeNotifierProxyProvider<SesiProvider, BelanjaProvider>(
+          create: (_) => BelanjaProvider(belanjaService),
+          update: (_, sesi, belanja) => belanja!..gantiPengguna(sesi.uid),
+        ),
+        // Setelah berganti akun, aplikasi mulai lagi dari tab pertama.
+        ChangeNotifierProxyProvider<SesiProvider, NavigasiProvider>(
+          create: (_) => NavigasiProvider(),
+          update: (_, sesi, navigasi) => navigasi!..gantiPengguna(sesi.uid),
         ),
       ],
       child: Builder(

@@ -7,8 +7,8 @@ Proyek akhir Pengembangan Aplikasi Mobile (TIN6145), Kelompok 3.
 | Nama | NIM |
 | --- | --- |
 | Fajri Rahmanto | 24051130099 |
-| Devandra Putra Ramadhan | [NIM] |
-| Muhammad Ghafur Amanu | [NIM] |
+| Devandra Putra Ramadhan | 24051130105|
+| Muhammad Ghafur Amanu | 24051130103 |
 
 ## Cara menjalankan
 
